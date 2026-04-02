@@ -1,0 +1,519 @@
+equipments:
+  name: "&8ɢᴇᴀʀ (%page%/2)"
+  economy: VAULT
+  fillItem: []
+    #material: GRAY_STAINED_GLASS_PANE
+    #name: " "
+  items:
+    BACKGROUND_BLACK_0:
+      type: DUMMY
+      item:
+        material: BLACK_STAINED_GLASS_PANE
+        name: " "
+        quantity: 1
+      slots:
+        - 0
+        - 8
+        - 45
+        - 46
+        - 47
+        - 48
+        - 49
+        - 50
+        - 51
+        - 52
+        - 53
+    BACKGROUND_GRAY_0:
+      type: DUMMY
+      item:
+        material: GRAY_STAINED_GLASS_PANE
+        name: " "
+        quantity: 1
+      slots:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 9
+        - 17
+        - 18
+        - 26
+        - 27
+        - 35
+        - 36
+        - 44
+    ITEM_BALANCE_0:
+      type: special
+      special: BALANCE
+      slot: 4
+    CHAINMAIL_HELMET:
+      type: item
+      item:
+        material: CHAINMAIL_HELMET
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 100
+      sellPrice: -1
+      slot: 11
+    CHAINMAIL_CHESTPLATE:
+      type: item
+      item:
+        material: CHAINMAIL_CHESTPLATE
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 150
+      sellPrice: -1
+      slot: 20
+    CHAINMAIL_LEGGINGS:
+      type: item
+      item:
+        material: CHAINMAIL_LEGGINGS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 150
+      sellPrice: -1
+      slot: 29
+    CHAINMAIL_BOOTS:
+      type: item
+      item:
+        material: CHAINMAIL_BOOTS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 100
+      sellPrice: -1
+      slot: 38
+    GOLDEN_HELMET:
+      type: item
+      item:
+        material: GOLDEN_HELMET
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 300
+      sellPrice: -1
+      slot: 12
+    GOLDEN_CHESTPLATE:
+      type: item
+      item:
+        material: GOLDEN_CHESTPLATE
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 450
+      sellPrice: -1
+      slot: 21
+    GOLDEN_LEGGINGS:
+      type: item
+      item:
+        material: GOLDEN_LEGGINGS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 450
+      sellPrice: -1
+      slot: 30
+    GOLDEN_BOOTS:
+      type: item
+      item:
+        material: GOLDEN_BOOTS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 300
+      sellPrice: -1
+      slot: 39
+    IRON_HELMET:
+      type: item
+      item:
+        material: IRON_HELMET
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 500
+      sellPrice: -1
+      slot: 14
+    IRON_CHESTPLATE:
+      type: item
+      item:
+        material: IRON_CHESTPLATE
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 750
+      sellPrice: -1
+      slot: 23
+    IRON_LEGGINGS:
+      type: item
+      item:
+        material: IRON_LEGGINGS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 750
+      sellPrice: -1
+      slot: 32
+    IRON_BOOTS:
+      type: item
+      item:
+        material: IRON_BOOTS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 500
+      sellPrice: -1
+      slot: 41
+    DIAMOND_HELMET:
+      type: item
+      item:
+        material: DIAMOND_HELMET
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 5500
+      sellPrice: -1
+      slot: 15
+    DIAMOND_CHESTPLATE:
+      type: item
+      item:
+        material: DIAMOND_CHESTPLATE
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 9000
+      sellPrice: -1
+      slot: 24
+    DIAMOND_LEGGINGS:
+      type: item
+      item:
+        material: DIAMOND_LEGGINGS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 7500
+      sellPrice: -1
+      slot: 33
+    DIAMOND_BOOTS:
+      type: item
+      item:
+        material: DIAMOND_BOOTS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 4500
+      sellPrice: -1
+      slot: 42
+    COPPER_HELMET:
+      type: item
+      item:
+        material: COPPER_HELMET
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 300
+      sellPrice: -1
+      slot: 13
+    COPPER_CHESTPLATE:
+      type: item
+      item:
+        material: COPPER_CHESTPLATE
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 450
+      sellPrice: -1
+      slot: 22
+    COPPER_LEGGINGS:
+      type: item
+      item:
+        material: COPPER_LEGGINGS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 450
+      sellPrice: -1
+      slot: 31
+    COPPER_BOOTS:
+      type: item
+      item:
+        material: COPPER_BOOTS
+        flags:
+          - 'HIDE_ATTRIBUTES'
+        quantity: 1
+      buyPrice: 300
+      sellPrice: -1
+      slot: 40
+    ## PAGE 2 ##
+    # BACKGROUND_BLACK_1:
+    #   type: DUMMY
+    #   item:
+    #     material: BLACK_STAINED_GLASS_PANE
+    #     name: " "
+    #     quantity: 1
+    #   slots:
+    #     - 0
+    #     - 8
+    #     - 45
+    #     - 46
+    #     - 47
+    #     - 48
+    #     - 49
+    #     - 50
+    #     - 51
+    #     - 52
+    #     - 53
+    #   page: 2
+    # BACKGROUND_GRAY_1:
+    #   type: DUMMY
+    #   item:
+    #     material: GRAY_STAINED_GLASS_PANE
+    #     name: " "
+    #     quantity: 1
+    #   slots:
+    #     - 1
+    #     - 2
+    #     - 3
+    #     - 4
+    #     - 5
+    #     - 6
+    #     - 7
+    #     - 9
+    #     - 17
+    #     - 18
+    #     - 26
+    #     - 27
+    #     - 35
+    #     - 36
+    #     - 44
+    #   page: 2
+    # ITEM_BALANCE_1:
+    #   type: special
+    #   special: BALANCE
+    #   slot: 4
+    #   page: 2
+    # GOLDEN_SWORD:
+    #   type: item
+    #   item:
+    #     material: GOLDEN_SWORD
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 29
+    #   sellPrice: -1
+    #   slot: 11
+    #   page: 2
+    # GOLDEN_PICKAXE:
+    #   type: item
+    #   item:
+    #     material: GOLDEN_PICKAXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 75
+    #   sellPrice: -1
+    #   slot: 12
+    #   page: 2
+    # GOLDEN_AXE:
+    #   type: item
+    #   item:
+    #     material: GOLDEN_AXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 75
+    #   sellPrice: -1
+    #   slot: 13
+    #   page: 2
+    # GOLDEN_SHOVEL:
+    #   type: item
+    #   item:
+    #     material: GOLDEN_SHOVEL
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 25
+    #   sellPrice: -1
+    #   slot: 14
+    #   page: 2
+    # GOLDEN_HOE:
+    #   type: item
+    #   item:
+    #     material: GOLDEN_HOE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 50
+    #   sellPrice: -1
+    #   slot: 15
+    #   page: 2
+    # IRON_SWORD:
+    #   type: item
+    #   item:
+    #     material: IRON_SWORD
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 100
+    #   sellPrice: -1
+    #   slot: 29
+    #   page: 2
+    # IRON_PICKAXE:
+    #   type: item
+    #   item:
+    #     material: IRON_PICKAXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 150
+    #   sellPrice: -1
+    #   slot: 30
+    #   page: 2
+    # IRON_AXE:
+    #   type: item
+    #   item:
+    #     material: IRON_AXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 150
+    #   sellPrice: -1
+    #   slot: 31
+    #   page: 2
+    # IRON_SHOVEL:
+    #   type: item
+    #   item:
+    #     material: IRON_SHOVEL
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 50
+    #   sellPrice: -1
+    #   slot: 32
+    #   page: 2
+    # IRON_HOE:
+    #   type: item
+    #   item:
+    #     material: IRON_HOE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 100
+    #   sellPrice: -1
+    #   slot: 33
+    #   page: 2
+    # COPPER_SWORD:
+    #   type: item
+    #   item:
+    #     material: COPPER_SWORD
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 10000
+    #   sellPrice: -1
+    #   slot: 20
+    #   page: 2
+    # COPPER_PICKAXE:
+    #   type: item
+    #   item:
+    #     material: COPPER_PICKAXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 15000
+    #   sellPrice: -1
+    #   slot: 21
+    #   page: 2
+    # COPPER_AXE:
+    #   type: item
+    #   item:
+    #     material: COPPER_AXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 15000
+    #   sellPrice: -1
+    #   slot: 22
+    #   page: 2
+    # COPPER_SHOVEL:
+    #   type: item
+    #   item:
+    #     material: COPPER_SHOVEL
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 5000
+    #   sellPrice: -1
+    #   slot: 23
+    #   page: 2
+    # COPPER_HOE:
+    #   type: item
+    #   item:
+    #     material: COPPER_HOE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 10000
+    #   sellPrice: -1
+    #   slot: 24
+    #   page: 2
+    # DIAMOND_SWORD:
+    #   type: item
+    #   item:
+    #     material: DIAMOND_SWORD
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 1000
+    #   sellPrice: -1
+    #   slot: 38
+    #   page: 2
+    # DIAMOND_PICKAXE:
+    #   type: item
+    #   item:
+    #     material: DIAMOND_PICKAXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 1500
+    #   sellPrice: -1
+    #   slot: 39
+    #   page: 2
+    # DIAMOND_AXE:
+    #   type: item
+    #   item:
+    #     material: DIAMOND_AXE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 1500
+    #   sellPrice: -1
+    #   slot: 40
+    #   page: 2
+    # DIAMOND_SHOVEL:
+    #   type: item
+    #   item:
+    #     material: DIAMOND_SHOVEL
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 500
+    #   sellPrice: -1
+    #   slot: 41
+    #   page: 2
+    # DIAMOND_HOE:
+    #   type: item
+    #   item:
+    #     material: DIAMOND_HOE
+    #     flags:
+    #       - 'HIDE_ATTRIBUTES'
+    #     quantity: 1
+    #   buyPrice: 1000
+    #   sellPrice: -1
+    #   slot: 42
+    #   page: 2

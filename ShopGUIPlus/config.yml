@@ -1,0 +1,1632 @@
+database:
+  # Database backend type, can be set to mysql or sqlite
+  type: sqlite
+  # MySQL database host
+  mySQLHost: localhost
+  # MySQL connection port number
+  mySQLPort: 3306
+  # MySQL database name
+  mySQLDatabase: db
+  # MySQL database user
+  mySQLUser: root
+  # MySQL user's password
+  mySQLPassword: ""
+  # MySQL table names
+  tableNames:
+    players: "players"
+
+# Types of economies which will be enabled and possible to use within shops.
+# Supported economies:
+#  - EXP (default Minecraft experience points)
+#  - VAULT (requires https://www.spigotmc.org/resources/vault.34315/)
+#  - GEMS_ECONOMY (requires https://www.spigotmc.org/resources/gemseconomy.19655/)
+#  - GRINGOTTS (requires https://www.spigotmc.org/resources/gringotts.42071/)
+#  - MYSQL_TOKENS (requires https://www.spigotmc.org/resources/mysql-tokens.7535/)
+#  - PLAYER_POINTS (requires https://www.spigotmc.org/resources/playerpoints.80745/)
+#  - TOKEN_ENCHANT (requires https://www.spigotmc.org/resources/tokenenchant.2287/)
+#  - TOKEN_MANAGER (requires https://www.spigotmc.org/resources/tokenmanager.8610/)
+#  - VOTING_PLUGIN (requires https://www.spigotmc.org/resources/votingplugin.15358/)
+#  - GAME_POINTS (requires https://www.spigotmc.org/resources/gamepoints.84121/)
+# First position will be the default economy for all shops.
+economyTypes:
+  - VAULT
+  - EXP
+  - PLAYER_POINTS
+  - VOTING_PLUGIN
+currencies:
+  suffixes:
+    VAULT: ""
+    EXP: ""
+    PLAYER_POINTS: ""
+    VOTING_PLUGIN: ""
+  prefixes:
+    VAULT: "$"
+    EXP: "🧪"
+    PLAYER_POINTS: "℗"
+    VOTING_PLUGIN: "⭐"
+# Name of the main GUI
+shopMenuName: "&8ᴍᴀʀᴋᴇᴛᴘʟᴀᴄᴇ"
+# Size of the main GUI, valid values are 9, 18, 27, 36, 45 and 54
+shopMenuSize: 54
+# Choose an item to fill the empty slots of menu with
+shopMenuFillItem:
+  material: LIGHT_GRAY_STAINED_GLASS_PANE
+  name: " "
+# Define whether selling all with middle mouse button is enabled
+enableSellAll: true
+# Define whether the buy GUI with option to select quantity is enabled
+enableBuyGUI: true
+# Define whether the sell GUI with option to select quantity is enabled
+enableSellGUI: true
+# Define whether sell all button in SellGUI is enabled (enableSellGUI has to be enabled too)
+enableSellGUISellAll: true
+# Define whether after closing/buying/selling the shop GUI should be opened again
+returnToShop: true
+# Define whether the quick buy/sell option should be enabled (amount selection gui will stay open until player closes it)
+quickBuySell: false
+# Define whether lines containing the %buy% placeholder should be hidden for unbuyable items
+hideBuyPriceForUnbuyable: true
+# Choose placeholder for the price when hideBuyPriceForUnbuyable is disabled
+buyPriceForUnsellablePlaceholder: "0"
+# Define whether lines containing the %sell% placeholder should be hidden for unsellable items
+hideSellPriceForUnsellable: true
+# Choose placeholder for the price when hideSellPriceForUnsellable is disabled
+sellPriceForUnsellablePlaceholder: "0"
+# Choose actions for mouse clicks inside shops
+# Supported click types: all from ClickType enum (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/ClickType.html)
+# Supported actions: BUY, SELL, SELL_ALL, NONE
+clickActions:
+  LEFT: BUY
+  RIGHT: SELL
+  SHIFT_RIGHT: SELL_ALL
+  MIDDLE: SELL_ALL
+  
+# Maximum amount of enchantments players can add to an item, set to -1 for no limit
+maxEnchantments: 3
+# Choose whether players should be able to buy enchantments only 1 level higher than current (eg. player has sword with Sharpness 1, they could buy only Sharpness 2)
+limitEnchantmentLevelDiff: false
+# Define whether the amount selection double click bug fix should be enabled
+enableAmountSelectionFix: true
+# Define whether players should be able to use sell all option to sell all their items (allowAllSellAllStackSizes = true) or only amount multiplied by the original stack size of the shop item (allowAllSellAllStackSizes = false)
+allowAllSellAllStackSizes: false
+# Define whether all prices should be rounded up, down, to the nearest whole number or not rounded (valid values are UP, DOWN, NEAREST and NONE)
+roundPrices: none
+# Define whether main menu (/shop command) should be disabled. The only way to access shops will be to use /shop <id> when you disable it.
+disableMainMenu: false
+# Choose if different messages should be sent when someone buy/sell items for $0 (MSG_ITEM_BOUGHTFREE, MSG_ITEM_SOLDFREE, MSG_ITEM_SOLDALLFREE)
+useDifferentMessagesForFreeItems: true
+# Choose if item names should have first letters of their names capitalized, for instance nether brick would become Nether Brick
+capitalizeItemNames: true
+# Choose the type of price modifiers. (BOTH (permission modifiers have higher priority than command-ones), COMMAND, PERMISSION)
+priceModifiersType: BOTH
+# Choose if the gui shall be closed after using the Sell All feature
+closeGuiAfterSellAll: false
+# Choose if bulk buy/sell guis should be opened immediately after clicking an item (enableBuyGUI and enableSellGUI have to be enabled as well and players need the bulk buy/sell permissions)
+openBulkGuiImmediately: false
+# Choose if players who have the shop opened by console with /shop [player] should be able to access all shops regardless of permissions they have
+sudoAllowAllShopsAccess: false
+# Choose which items stack size should be capped at 16 inside the amount selection GUI so players can't buy eg. oversized ender pearl stacks
+# Format is same as for regular items in shops yaml
+itemStackSizeCappedAt:
+  1:
+    material: ENDER_PEARL
+    size: 16
+  2:
+    material: SNOWBALL
+    size: 16
+  3:
+    material: OAK_SIGN
+    size: 16
+  4:
+    material: EGG
+    size: 16
+  5:
+    material: BUCKET
+    size: 1
+  6:
+    material: WHITE_BANNER
+    size: 16
+  7:
+    material: RED_BANNER
+    size: 16
+  8:
+    material: YELLOW_BANNER
+    size: 16
+  9:
+    material: ORANGE_BANNER
+    size: 16
+  10:
+    material: LIME_BANNER
+    size: 16
+  11:
+    material: GREEN_BANNER
+    size: 16
+  12:
+    material: BLUE_BANNER
+    size: 16
+  13:
+    material: LIGHT_BLUE_BANNER
+    size: 16
+  14:
+    material: CYAN_BANNER
+    size: 16
+  15:
+    material: MAGENTA_BANNER
+    size: 16
+  16:
+    material: PURPLE_BANNER
+    size: 16
+  17:
+    material: LIGHT_GRAY_BANNER
+    size: 16
+  18:
+    material: GRAY_BANNER
+    size: 16
+  19:
+    material: BLACK_BANNER
+    size: 16
+  20:
+    material: BROWN_BANNER
+    size: 16
+  21:
+    material: PINK_BANNER
+    size: 16
+  22:
+    material: RED_BED
+    size: 1
+  23:
+    material: OAK_BOAT
+    size: 1
+  24:
+    material: BOW
+    size: 1
+  25:
+    material: BOWL
+    size: 1
+  26:
+    material: CARROT_ON_A_STICK
+    size: 1
+  27:
+    material: CHAINMAIL_HELMET
+    size: 1
+  28:
+    material: CHAINMAIL_CHESTPLATE
+    size: 1
+  29:
+    material: CHAINMAIL_LEGGINGS
+    size: 1
+  30:
+    material: CHAINMAIL_BOOTS
+    size: 1
+  31:
+    material: GOLDEN_HELMET
+    size: 1
+  32:
+    material: GOLDEN_CHESTPLATE
+    size: 1
+  33:
+    material: GOLDEN_LEGGINGS
+    size: 1
+  34:
+    material: GOLDEN_BOOTS
+    size: 1
+  35:
+    material: DIAMOND_HELMET
+    size: 1
+  36:
+    material: DIAMOND_CHESTPLATE
+    size: 1
+  37:
+    material: DIAMOND_LEGGINGS
+    size: 1
+  38:
+    material: DIAMOND_BOOTS
+    size: 1
+  39:
+    material: IRON_HELMET
+    size: 1
+  40:
+    material: IRON_CHESTPLATE
+    size: 1
+  41:
+    material: IRON_LEGGINGS
+    size: 1
+  42:
+    material: IRON_BOOTS
+    size: 1
+  43:
+    material: LEATHER_HELMET
+    size: 1
+  44:
+    material: LEATHER_CHESTPLATE
+    size: 1
+  45:
+    material: LEATHER_LEGGINGS
+    size: 1
+  46:
+    material: LEATHER_BOOTS
+    size: 1
+  47:
+    material: CHEST_MINECART
+    size: 1
+  48:
+    material: FURNACE_MINECART
+    size: 1
+  49:
+    material: COMMAND_BLOCK_MINECART
+    size: 1
+  50:
+    material: MAP
+    size: 1
+  51:
+    material: ENCHANTED_BOOK
+    size: 1
+  52:
+    material: TNT_MINECART
+    size: 1
+  53:
+    material: FISHING_ROD
+    size: 1
+  54:
+    material: FLINT_AND_STEEL
+    size: 1
+  55:
+    material: HOPPER_MINECART
+    size: 1
+  56:
+    material: FILLED_MAP
+    size: 1
+  57:
+    material: MINECART
+    size: 1
+  58:
+    material: MILK_BUCKET
+    size: 1
+  59:
+    material: MUSHROOM_STEW
+    size: 1
+  60:
+    material: RABBIT_STEW
+    size: 1
+  61:
+    material: SADDLE
+    size: 1
+  62:
+    material: SHEARS
+    size: 1
+  63:
+    material: WATER_BUCKET
+    size: 1
+  64:
+    material: LAVA_BUCKET
+    size: 1
+  65:
+    material: WRITABLE_BOOK
+    size: 1
+  66:
+    material: WOODEN_SWORD
+    size: 1
+  67:
+    material: WOODEN_PICKAXE
+    size: 1
+  68:
+    material: WOODEN_AXE
+    size: 1
+  69:
+    material: WOODEN_SHOVEL
+    size: 1
+  70:
+    material: WOODEN_HOE
+    size: 1
+  71:
+    material: STONE_SWORD
+    size: 1
+  72:
+    material: STONE_PICKAXE
+    size: 1 
+  73:
+    material: STONE_AXE
+    size: 1
+  74:
+    material: STONE_SHOVEL
+    size: 1
+  75:
+    material: STONE_HOE
+    size: 1
+  76:
+    material: IRON_SWORD
+    size: 1
+  77:
+    material: IRON_PICKAXE
+    size: 1
+  78:
+    material: IRON_AXE
+    size: 1
+  79:
+    material: IRON_SHOVEL
+    size: 1
+  80:
+    material: IRON_HOE
+    size: 1
+  81:
+    material: GOLDEN_SWORD
+    size: 1
+  82:
+    material: GOLDEN_PICKAXE
+    size: 1
+  83:
+    material: GOLDEN_AXE
+    size: 1
+  84:
+    material: GOLDEN_SHOVEL
+    size: 1
+  85:
+    material: GOLDEN_HOE
+    size: 1
+  86:
+    material: DIAMOND_SWORD
+    size: 1
+  87:
+    material: DIAMOND_PICKAXE
+    size: 1
+  88:
+    material: DIAMOND_AXE
+    size: 1
+  89:
+    material: DIAMOND_SHOVEL
+    size: 1
+  90:
+    material: DIAMOND_HOE
+    size: 1
+  91:
+    material: ELYTRA
+    size: 1
+  92:
+    material: TRIDENT
+    size: 1
+  93:
+    material: DARK_OAK_BOAT
+    size: 1
+  94:
+    material: SPRUCE_BOAT
+    size: 1
+  95:
+    material: ACACIA_BOAT
+    size: 1
+  96:
+    material: JUNGLE_BOAT
+    size: 1
+  97:
+    material: BIRCH_BOAT
+    size: 1
+  98:
+    material: YELLOW_BED
+    size: 1
+  99:
+    material: ORANGE_BED
+    size: 1
+  100:
+    material: LIME_BED
+    size: 1
+  101:
+    material: GREEN_BED
+    size: 1
+  102:
+    material: BLUE_BED
+    size: 1
+  103:
+    material: LIGHT_BLUE_BED
+    size: 1
+  104:
+    material: CYAN_BED
+    size: 1
+  105:
+    material: PURPLE_BED
+    size: 1
+  106:
+    material: MAGENTA_BED
+    size: 1
+  107:
+    material: PINK_BED
+    size: 1
+  108:
+    material: WHITE_BED
+    size: 1
+  109:
+    material: LIGHT_GRAY_BED
+    size: 1
+  110:
+    material: GRAY_BED
+    size: 1
+  111:
+    material: BROWN_BED
+    size: 1
+  112:
+    material: BLACK_BED
+    size: 1
+  114:
+    material: IRON_HORSE_ARMOR
+    size: 1
+  115:
+    material: GOLDEN_HORSE_ARMOR
+    size: 1
+  116:
+    material: DIAMOND_HORSE_ARMOR
+    size: 1
+  117:
+    material: SPRUCE_SIGN
+    size: 16
+  118:
+    material: ACACIA_SIGN
+    size: 16
+  119:
+    material: DARK_OAK_SIGN
+    size: 16
+  120:
+    material: BIRCH_SIGN
+    size: 16
+  121:
+    material: JUNGLE_SIGN
+    size: 16
+  121:
+    material: BAMBOO_SIGN
+    size: 16
+  122:
+    material: CHERRY_SIGN
+    size: 16
+  123:
+    material: MANGROVE_SIGN
+    size: 16
+  124:
+    material: JUNGLE_SIGN
+    size: 16
+  125:
+    material: ACACIA_HANGING_SIGN
+    size: 16
+  126:
+    material: DARK_OAK_HANGING_SIGN
+    size: 16
+  127:
+    material: BIRCH_HANGING_SIGN
+    size: 16
+  128:
+    material: JUNGLE_HANGING_SIGN
+    size: 16
+  129:
+    material: BAMBOO_HANGING_SIGN
+    size: 16
+  130:
+    material: CHERRY_HANGING_SIGN
+    size: 16
+  131:
+    material: MANGROVE_HANGING_SIGN
+    size: 16
+  132:
+    material: JUNGLE_HANGING_SIGN
+    size: 16
+  133:
+    material: HONEY_BOTTLE
+    size: 16
+  134:
+    material: NETHERITE_HELMET
+    size: 1
+  135:
+    material: NETHERITE_CHESTPLATE
+    size: 1
+  136:
+    material: NETHERITE_LEGGINGS
+    size: 1
+  137:
+    material: NETHERITE_BOOTS
+    size: 1
+  138:
+    material: NETHERITE_SWORD
+    size: 1
+  139:
+    material: NETHERITE_PICKAXE
+    size: 1
+  140:
+    material: NETHERITE_AXE
+    size: 1
+  141:
+    material: NETHERITE_SHOVEL
+    size: 1
+  142:
+    material: NETHERITE_HOE
+    size: 1
+  143:
+    material: ELYTRA
+    size: 1
+  144:
+    material: TRIDENT
+    size: 1
+  145:
+    material: TOTEM_OF_UNDYING
+    size: 1
+  146:
+    material: LEATHER_HORSE_ARMOR
+    size: 1
+  147:
+    material: SPYGLASS
+    size: 1
+# Choose what gamemodes will prevent players from accessing shops. Valid values: ADVENTURE, CREATIVE, SPECTATOR, SURVIVAL
+disableShopsInGamemodes:
+  - ADVENTURE
+  - CREATIVE
+  - SPECTATOR
+# Choose in which worlds players won't be able to access the shop. Same list format as disableShopsInGamemodes
+disableShopsInWorlds: [ ]
+
+# Choose whether price modifiers should be displayed in percents instead of decimals (eg. 10% instead of 0.10), remember you will still have to use the decimal way in commands
+displayPriceModifiersInPercents: true
+
+# Choose whether the world-specific permission to access shops should be omitted when player has a shop opened with /shop [player] [shop name]
+disableSudoWorldPermissionCheck: false
+
+# Choose whether the shop-specific permission to access shops should be omitted when player has a shop opened with /shop [player] [shop name]
+disableSudoShopPermissionCheck: false
+
+# Choose sounds for certain GUI actions. Full list is available at https://docs.brcdev.net/#/sounds
+sounds:
+  MAIN_MENU_OPEN: ENTITY_PLAYER_LEVELUP
+  SHOP_OPEN: ENTITY_EXPERIENCE_ORB_PICKUP
+  SHOP_SELECT_ITEM: ENTITY_EXPERIENCE_ORB_PICKUP
+  SHOP_SWITCH_PAGE: ENTITY_EXPERIENCE_ORB_PICKUP
+  SELL_ITEM: ENTITY_EXPERIENCE_ORB_PICKUP
+  SELL_ALL_ITEM: ENTITY_EXPERIENCE_ORB_PICKUP
+  BUY_ITEM: ENTITY_EXPERIENCE_ORB_PICKUP
+
+# Choose predefined settings for all items (will be overriden when set explicitly for an item in shops yaml)
+defaultItemSettings:
+  # Choose whether item meta (name, lore etc.) should be compared when players attempt to sell an item
+  compareMeta: false
+  # Choose whether item meta should be removed from an item when it's purchased by a player from the shop
+  stripItemMeta: false
+  # Choose whether item model should be compared when players attempt to sell an item
+  compareModel: true
+  # Choose whether item damage/durability should be compared when players attempt to sell an item
+  compareDamage: false
+  # Choose whether item NBT data should be compared when players attempt to sell an item
+  compareNbt: false
+
+# Format of item lores in shops, %buy% will be replaced with the buy price and %sell% with sell price
+shopItemLoreFormat:
+  # This lore will be applied to items
+  item:
+    - '&8ꜱʜᴏᴘ - ɪᴛᴇᴍ'
+    - ""
+    - " &a| &fʙᴜʏ ᴘʀɪᴄᴇ: &a%buy%"
+    - " &c| &fꜱᴇʟʟ ᴘʀɪᴄᴇ: &c%sell%"
+    - ""
+    - "&e&l← &eʟᴇꜰᴛ-ᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀꜱᴇ"
+    - "&e&l→ &eʀɪɢʜᴛ-ᴄʟɪᴄᴋ ᴛᴏ ꜱᴇʟʟ"
+  # This lore will be applied to items in the buy GUI (when enableBuyGUI is set to true)
+  itemBuyGUI:
+    - '&8ꜱʜᴏᴘ - ɪᴛᴇᴍ'
+    - ""
+    - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+    - " &a| &fʙᴜʏ ᴘʀɪᴄᴇ: &a%buy%"
+    - ""
+    - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀꜱᴇ"
+  # This lore will be applied to items in the sell GUI (when enableSellGUI is set to true)
+  itemSellGUI:
+    - '&8ꜱʜᴏᴘ - ɪᴛᴇᴍ'
+    - ""
+    - " &e| &fᴀᴄᴛɪᴏɴ: &eꜱᴇʟʟ"
+    - " &c| &fꜱᴇʟʟ ᴘʀɪᴄᴇ: &c%sell%"
+    - ""
+    - "&eᴄʟɪᴄᴋ ᴛᴏ ꜱᴇʟʟ"
+  # This lore will be applied to the sell all button in the sell GUI (when enableSellGUI and enableSellGUISellAll are set to true)
+  itemSellGUISellAll:
+    - '&8ꜱʜᴏᴘ - ɪᴛᴇᴍ'
+    - ""
+    - " &e| &fᴀᴄᴛɪᴏɴ: &eꜱᴇʟʟ"
+    - " &e| &fꜱᴇʟʟ-ᴀʟʟ ᴘʀɪᴄᴇ: &c%sell%"
+    - ""
+    - "&eᴄʟɪᴄᴋ ᴛᴏ ꜱᴇʟʟ"
+  # This one to permissions
+  permission:
+    - '&8ꜱʜᴏᴘ - ᴘᴇʀᴍɪꜱꜱɪᴏɴ'
+    - ""
+    - " &a| &fꜱᴛᴀᴛᴜꜱ: %owned%"
+    - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+    - " &a| &fʙᴜʏ ᴘʀɪᴄᴇ: &a%buy%"
+    - ""
+    - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀꜱᴇ"
+  # And this one to enchantments
+  enchantment:
+    - '&8ꜱʜᴏᴘ - ᴇɴᴄʜᴀɴᴛꜱ'
+    - ""
+    - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+    - " &a| &fʙᴜʏ ᴘʀɪᴄᴇ: &a%buy%"
+    - ""
+    - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀꜱᴇ"
+  # And the last one to commands
+  command:
+    - '&8ꜱʜᴏᴘ - ᴄᴏᴍᴍᴀɴᴅꜱ'
+    - ""
+    - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+    - " &a| &fʙᴜʏ ᴘʀɪᴄᴇ: &a%buy%"
+    - ""
+    - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀꜱᴇ"
+
+# Logging settings
+log:
+  # Define whether transactions will be logged to the console/main server log
+  toConsole: true
+  # Define whether transactions will be logged to a separate log
+  toFile: true
+  # Date format of transactions (http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html)
+  formatDate: "yyyy/MM/dd HH:mm:ss"
+  # Log message for bought command
+  formatBuyCommand: "%player% bought %amount% x %command% command for %price% from %shop% shop"
+  # Log message for bought enchantment
+  formatBuyEnchantment: "%player% bought %enchantment% enchantment for %price% from %shop% shop"
+  # Log message for bought permission
+  formatBuyPermission: "%player% bought %permission% permission for %price% from %shop% shop"
+  # Log message for bought items
+  formatBuy: "%player% bought %amount% x %item% for %price% from %shop% shop"
+  # Log message for sold items
+  formatSell: "%player% sold %amount% x %item% for %price% to %shop% shop"
+  # Log message for sold all items
+  formatSellAll: "%player% sold all %amount% x %item% for %price% to %shop% shop"
+
+# Sell hand command settings
+sellHand:
+  # When set to true, players will be able to sell any quantity of the item (the price will be calculated from the base price)
+  allowAllQuantities: true
+  # When set to true, /sell hand will work same way as /sell handall does
+  sellsAllItems: false
+  # When set to true, free items (with sell price of $0) will be excluded from being sold using /sell hand and /sell handall
+  excludeFreeItems: true
+  # When set to true, items in armor slots will be excluded from being sold using /sell hand and /sell handall
+  excludeArmorSlots: true
+
+# Sell all command settings
+sellAll:
+  # When set to true, players will get a detailed summary with prices of each item stack sold
+  detailedSummary: false
+  # Choose if maximal sell price of an item across all shops should be chosen in sell all. Enabling this may affect sell command performance when having lots of shops/items
+  findMaxSellPrice: true
+  # When set to true, free items (with sell price of $0) will be excluded from being sold using /sell all
+  excludeFreeItems: true
+  # When set to true, items in armor slots will be excluded from being sold using /sell all
+  excludeArmorSlots: true
+
+buttons:
+  # "Go back button"
+  goBack:
+    item:
+      material: SPRUCE_DOOR
+      amount: 1
+      damage: 0
+      name: '&eGo Back'
+      lore:
+      - "&8ʙᴜᴛᴛᴏɴ"
+      - ""
+      - "&eᴄʟɪᴄᴋ ᴛᴏ ɢᴏ ʙᴀᴄᴋ"
+    slot: 49
+  previousPage:
+    item:
+      material: ARROW
+      quantity: 1
+      name: '&cPrevious Page'
+      lore:
+      - '&8ʙᴜᴛᴛᴏɴ'
+      - ''
+      - '&cᴄʟɪᴄᴋ ᴛᴏ ꜱᴡɪᴛᴄʜ'
+    slot: 48
+  nextPage:
+    item:
+      material: ARROW
+      quantity: 1
+      name: '&aNext Page'
+      lore:
+      - '&8ʙᴜᴛᴛᴏɴ'
+      - ''
+      - '&aᴄʟɪᴄᴋ ᴛᴏ ꜱᴡɪᴛᴄʜ'
+    slot: 50
+
+# Elements of the bulk buy GUI
+amountSelectionGUIBulkBuy:
+  # Size of the GUI, valid values are 9, 18, 27, 36, 45 and 54
+  size: 54
+  # Fill item
+  fillItem: []
+    #material: 'GRAY_STAINED_GLASS_PANE'
+    #name: " "
+  # Choose if buttons type should be replaced with the bought item's type
+  replaceButtonsType: true
+  # Buttons
+  buttons:
+    buy1:
+      item:
+        material: CHEST
+        quantity: 1
+        name: "&aBuy 1 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax64"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      # Value indicated the amount of stacks
+      value: 1
+      slot: 10
+    # "Buy 2 stacks" button
+    buy2:
+      item:
+        material: CHEST
+        quantity: 2
+        name: "&aBuy 2 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax128"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 2
+      slot: 19
+    # "Buy 3 stacks" button
+    buy3:
+      item:
+        material: CHEST
+        quantity: 3
+        name: "&aBuy 3 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax192"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 3
+      slot: 28
+    # "Buy 4 stacks" button
+    buy4:
+      item:
+        material: CHEST
+        quantity: 4
+        name: "&aBuy 4 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax256"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 4
+      slot: 12
+    # "Buy 5 stacks" button
+    buy5:
+      item:
+        material: CHEST
+        quantity: 5
+        name: "&aBuy 5 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax320"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 5
+      slot: 21
+    # "Buy 6 stacks" button
+    buy6:
+      item:
+        material: CHEST
+        quantity: 6
+        name: "&aBuy 6 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax384"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 6
+      slot: 30
+    # "Buy 7 stacks" button
+    buy7:
+      item:
+        material: CHEST
+        quantity: 7
+        name: "&aBuy 7 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax448"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 7
+      slot: 14
+    # "Buy 8 stacks" button
+    buy8:
+      item:
+        material: CHEST
+        quantity: 8
+        name: "&aBuy 8 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax512"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 8
+      slot: 23
+    # "Buy 9 stacks" button
+    buy9:
+      item:
+        material: CHEST
+        quantity: 9
+        name: "&aBuy 9 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax576"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 9
+      slot: 32
+    # "Buy 9 stacks" button
+    buy10:
+      item:
+        material: CHEST
+        quantity: 10
+        name: "&aBuy 10 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax640"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 10
+      slot: 16
+    buy11:
+      item:
+        material: CHEST
+        quantity: 11
+        name: "&aBuy 11 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax704"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 11
+      slot: 25
+    buy12:
+      item:
+        material: CHEST
+        quantity: 12
+        name: "&aBuy 12 Stack"
+        lore:
+          - "&8ʙᴜʏ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &a| &fᴘʀɪᴄᴇ: &a%buy%"
+          - " &a| &fᴀᴄᴛɪᴏɴ: &aʙᴜʏ"
+          - " &a| &fǫᴜᴀɴᴛɪᴛʏ: &ax766"
+          - ""
+          - "&aᴄʟɪᴄᴋ ᴛᴏ ᴘᴜʀᴄʜᴀsᴇ"
+      value: 12
+      slot: 34
+    cancel:
+      item:
+        material: SPRUCE_DOOR
+        quantity: 1
+        name: '&eGo Back'
+        lore:
+        - "&8ʙᴜᴛᴛᴏɴ"
+        - ""
+        - "&eᴄʟɪᴄᴋ ᴛᴏ ɢᴏ ʙᴀᴄᴋ"
+      slot: 45
+
+# Elements of the bulk buy GUI
+amountSelectionGUIBulkSell:
+  # Size of the GUI, valid values are 9, 18, 27, 36, 45 and 54
+  size: 54
+  # Fill item
+  fillItem: []
+    #material: GRAY_STAINED_GLASS_PANE
+    #name: " "
+  # Choose if buttons type should be replaced with the sold item's type
+  replaceButtonsType: true
+  # Buttons
+  buttons:
+    sell1:
+      item:
+        material: CHEST
+        quantity: 1
+        name: "&eSell 1 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex64"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 1
+      slot: 10
+    # "Sell 2 stacks" button
+    sell2:
+      item:
+        material: CHEST
+        quantity: 2
+        name: "&eSell 2 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex128"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 2
+      slot: 19
+    # "Sell 3 stacks" button
+    sell3:
+      item:
+        material: CHEST
+        quantity: 3
+        name: "&eSell 3 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex192"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 3
+      slot: 28
+    # "Sell 4 stacks" button
+    sell4:
+      item:
+        material: CHEST
+        quantity: 4
+        name: "&eSell 4 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex256"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 4
+      slot: 12
+    # "Sell 5 stacks" button
+    sell5:
+      item:
+        material: CHEST
+        quantity: 5
+        name: "&eSell 5 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex320"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 5
+      slot: 21
+    # "Sell 6 stacks" button
+    sell6:
+      item:
+        material: CHEST
+        quantity: 6
+        name: "&eSell 6 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex384"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 6
+      slot: 30
+    # "Sell 7 stacks" button
+    sell7:
+      item:
+        material: CHEST
+        quantity: 7
+        name: "&eSell 7 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex448"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 7
+      slot: 14
+    # "Sell 8 stacks" button
+    sell8:
+      item:
+        material: CHEST
+        quantity: 8
+        name: "&eSell 8 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex512"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 8
+      slot: 23
+    # "Sell 9 stacks" button
+    sell9:
+      item:
+        material: CHEST
+        quantity: 9
+        name: "&eSell 9 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex576"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 9
+      slot: 32
+    sell10:
+      item:
+        material: CHEST
+        quantity: 10
+        name: "&eSell 10 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex640"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 10
+      slot: 16
+    sell11:
+      item:
+        material: CHEST
+        quantity: 11
+        name: "&eSell 11 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &e| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &e%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex705"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 11
+      slot: 25
+    sell12:
+      item:
+        material: CHEST
+        quantity: 12
+        name: "&eSell 11 Stack"
+        lore:
+          - "&8sᴇʟʟ ꜱᴛᴀᴄᴋ"
+          - ""
+          - " &c| &fsᴇʟʟɪɴɢ ᴘʀɪᴄᴇ: &c%sell%"
+          - " &e| &fᴀᴄᴛɪᴏɴ: &esᴇʟʟ"
+          - " &e| &fǫᴜᴀɴᴛɪᴛʏ: &ex788"
+          - ""
+          - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ"
+      value: 12
+      slot: 34
+    # "Cancel" button
+    cancel:
+      item:
+        material: SPRUCE_DOOR
+        quantity: 1
+        name: '&eGo Back'
+        lore:
+        - "&8ʙᴜᴛᴛᴏɴ"
+        - ""
+        - "&eᴄʟɪᴄᴋ ᴛᴏ ɢᴏ ʙᴀᴄᴋ"
+      slot: 45
+
+# Elements of the regular buy/sell GUI
+amountSelectionGUI:
+  # Size of the GUI, valid values are 9, 18, 27, 36, 45 and 54
+  size: 54
+  # Fill item
+  fillItem: []
+    #material: GRAY_STAINED_GLASS_PANE
+    #name: " "
+  # Slot of the item being bought/sold
+  itemSlot: 22
+  # Buttons
+  buttons:
+    set1:
+      item:
+        material: RED_STAINED_GLASS
+        quantity: 1
+        name: "&cSet to: 1"
+        lore:
+        - '&8ʀᴇᴅᴜᴄᴇ'
+        - ""
+        - " &c| &fsᴇᴛ ᴛᴏ: &c1"
+        - " &c| &fᴀᴄᴛɪᴏɴ: &cʀᴇᴅᴜᴄᴇ ǫᴜᴀɴᴛɪᴛʏ"
+        - ""
+        - "&cᴄʟɪᴄᴋ ᴛᴏ ʀᴇᴅᴜᴄᴇ ǫᴜᴀɴᴛɪᴛʏ"
+      slot: 10
+    remove1:
+      item:
+        material: RED_STAINED_GLASS_PANE
+        quantity: 1
+        name: "&cRemove by: 1"
+        lore:
+        - '&8ʀᴇᴅᴜᴄᴇ'
+        - ""
+        - " &c| &fʀᴇᴍᴏᴠᴇ ʙʏ: &c1"
+        - " &c| &fᴀᴄᴛɪᴏɴ: &cʀᴇᴅᴜᴄᴇ ǫᴜᴀɴᴛɪᴛʏ"
+        - ""
+        - "&cᴄʟɪᴄᴋ ᴛᴏ ʀᴇᴅᴜᴄᴇ ǫᴜᴀɴᴛɪᴛʏ"
+      slot: 19
+    remove10:
+      item:
+        material: RED_STAINED_GLASS_PANE
+        quantity: 10
+        name: "&cRemove by: 10"
+        lore:
+        - '&8ʀᴇᴅᴜᴄᴇ'
+        - ""
+        - " &c| &fʀᴇᴍᴏᴠᴇ ʙʏ: &c10"
+        - " &c| &fᴀᴄᴛɪᴏɴ: &cʀᴇᴅᴜᴄᴇ ǫᴜᴀɴᴛɪᴛʏ"
+        - ""
+        - "&cᴄʟɪᴄᴋ ᴛᴏ ʀᴇᴅᴜᴄᴇ ǫᴜᴀɴᴛɪᴛʏ"
+      slot: 28
+    add1:
+      item:
+        material: LIME_STAINED_GLASS_PANE
+        quantity: 1
+        name: "&aAdd by: 1"
+        lore:
+        - '&8ɪɴᴄʀᴇᴀsᴇ'
+        - ""
+        - " &a| &fᴀᴅᴅ ʙʏ: &a1"
+        - " &a| &fᴀᴄᴛɪᴏɴ: &aɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+        - ""
+        - "&aᴄʟɪᴄᴋ ᴛᴏ ɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+      slot: 16
+    add10:
+      item:
+        material: LIME_STAINED_GLASS_PANE
+        quantity: 10
+        name: "&aAdd by: 10"
+        lore:
+        - '&8ɪɴᴄʀᴇᴀsᴇ'
+        - ""
+        - " &a| &fᴀᴅᴅ ʙʏ: &a10"
+        - " &a| &fᴀᴄᴛɪᴏɴ: &aɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+        - ""
+        - "&aᴄʟɪᴄᴋ ᴛᴏ ɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+      slot: 25
+    # "Set to 16" button
+    set16:
+      item:
+        material: LIME_STAINED_GLASS
+        quantity: 16
+        name: "&aSet to: 16"
+        lore:
+        - '&8ɪɴᴄʀᴇᴀsᴇ'
+        - ""
+        - " &a| &fsᴇᴛ ʙʏ: &a16"
+        - " &a| &fᴀᴄᴛɪᴏɴ: &aɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+        - ""
+        - "&aᴄʟɪᴄᴋ ᴛᴏ ɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+      slot: 34
+    set64:
+      item:
+        material: LIME_STAINED_GLASS
+        quantity: 64
+        name: "&aSet to: 64"
+        lore:
+        - '&8ɪɴᴄʀᴇᴀsᴇ'
+        - ""
+        - " &a| &fsᴇᴛ ʙʏ: &a64"
+        - " &a| &fᴀᴄᴛɪᴏɴ: &aɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+        - ""
+        - "&aᴄʟɪᴄᴋ ᴛᴏ ɪɴᴄʀᴇᴀsᴇ ǫᴜᴀɴᴛɪᴛʏ"
+      slot: 34
+    confirm:
+      item:
+        material: PLAYER_HEAD
+        skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTc5YTVjOTVlZTE3YWJmZWY0NWM4ZGMyMjQxODk5NjQ5NDRkNTYwZjE5YTQ0ZjE5ZjhhNDZhZWYzZmVlNDc1NiJ9fX0='
+        quantity: 1
+        name: "&aConfirm Purchase"
+      slot: 22
+    # "Sell all" button
+    sellAll:
+      item:
+        material: PLAYER_HEAD
+        skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTVmZDY3ZDU2ZmZjNTNmYjM2MGExNzg3OWQ5YjUzMzhkNzMzMmQ4ZjEyOTQ5MWE1ZTE3ZThkNmU4YWVhNmMzYSJ9fX0='
+        quantity: 1
+        name: "&eSell All"
+      slot: 50
+    # "Buy more" button
+    buyMore:
+      item:
+        material: PLAYER_HEAD
+        skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmQwMDVlYmJmOTgxN2Q2OTI4ZGU4YmM1ZjdkMWMzODkyNzYwMjBhYzg3NjQ3ZDI4YWI4Zjk5ZWIzOWZmZGU3NiJ9fX0='
+        quantity: 1
+        name: "&aBuy More"
+        lore:
+        - "&8ʙᴜʏ ᴍᴏʀᴇ"
+        - ""
+        - "&aᴄʟɪᴄᴋ ᴛᴏ ʙᴜʏ"
+      slot: 49
+    # "Sell more" button
+    sellMore:
+      item:
+        material: PLAYER_HEAD
+        skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTM3ZGNmYjY2YTYxYzUyOWYyYTEyOGFlZWY5M2MyNWY5ZDBiMDQzOWI1OWZiMTk5ZDJiMDRhY2ZlMGI4NWFhYyJ9fX0='
+        quantity: 1
+        name: "&eSell More"
+        lore:
+        - "&8ꜱᴇʟʟ ᴍᴏʀᴇ"
+        - ""
+        - "&eᴄʟɪᴄᴋ ᴛᴏ sᴇʟʟ ᴍᴏʀᴇ"
+      slot: 48
+    cancel:
+      item:
+        material: SPRUCE_DOOR
+        quantity: 1
+        name: '&eGo Back'
+        lore:
+        - "&8ʙᴜᴛᴛᴏɴ"
+        - ""
+        - "&eᴄʟɪᴄᴋ ᴛᴏ ɢᴏ ʙᴀᴄᴋ"
+      slot: 45
+
+shopMenuItems:
+  GRAY_GLASS_333:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 0
+  GRAY_GLASS_222:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 8
+  GRAY_GLASS_111:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 45
+  GRAY_GLASS_1121:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 53
+  GRAY_GLASS_1:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 1
+  GRAY_GLASS_2:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 2
+  GRAY_GLASS_3:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 3
+  GRAY_GLASS_4:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 4
+  GRAY_GLASS_5:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 5
+  GRAY_GLASS_6:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 6
+  GRAY_GLASS_7:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 7
+  GRAY_GLASS_8:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 9
+  GRAY_GLASS_9:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 17
+  GRAY_GLASS_10:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 18
+  GRAY_GLASS_11:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 26
+  GRAY_GLASS_12:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 27
+  GRAY_GLASS_13:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 35
+  GRAY_GLASS_14:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 36
+  GRAY_GLASS_15:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 44
+  GRAY_GLASS_16:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 46
+  GRAY_GLASS_17:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 47
+  GRAY_GLASS_18:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 48
+  GRAY_GLASS_19:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 49
+  GRAY_GLASS_20:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 50
+  GRAY_GLASS_21:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 51
+  GRAY_GLASS_22:
+    item:
+      material: GRAY_STAINED_GLASS_PANE
+      quantity: 1
+      name: "&r "
+    slot: 52
+  WOODS:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzI3ODU5YjdjZWEzODgzNjJjMTkyOThiZjIyMWFlZDAzOWVlNzQ5MDMzNWIyYTJlMmJhNmJlOGQxM2M0NTNhNyJ9fX0='
+      quantity: 1
+      name: "&6Woodbench"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&6ᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &6| &fᴏɴʟʏ ᴡᴏᴏᴅᴇɴ ʙʟᴏᴄᴋs ᴀɴᴅ ɪᴛᴇᴍs"
+      - " &6| &fᴛᴏ ᴜsᴇ ғᴏʀ ʏᴏᴜʀ ᴄʀᴀғᴛɪɴɢ sᴋɪʟʟs!"
+      - ""
+      - "&6ᴀᴜᴛʜᴏʀ:"
+      - " &6| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&6ᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    shop: "woods"
+    slot: 20
+  STONES:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWJjZGYwZmYwNzEyYWUzZGU1NTRjMzcyNjA3NzYxMDAwZDNiMGI2Yjg2MTNiOGEyYzZkZGEwMGNkMTBkNzhkOCJ9fX0='
+      quantity: 1
+      name: "&7Stonecuts"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&7ᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &7| &fᴏɴʟʏ sᴛᴏɴᴇ ʙʟᴏᴄᴋs ᴀɴᴅ ɪᴛᴇᴍs"
+      - " &7| &fᴛᴏ ʙᴜɪʟᴅ ᴀ ʙᴇᴀᴜᴛɪғᴜʟ sᴛᴏɴᴇᴅ ʜᴏᴜsᴇs!"
+      - ""
+      - "&7ᴀᴜᴛʜᴏʀ:"
+      - " &7| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&7ᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    shop: "stones"
+    slot: 21
+  ORES:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODViNGFiZDRmMDdiNjg5NDYwN2NiZDg3MDg2OGY2N2UwMjVjN2ZiNTUyYTFhNTdmNTZmNzdjMDQ0Y2NhNDFjZSJ9fX0='
+      quantity: 1
+      name: "&eMinerals"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&eᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &e| &fʜᴇʀᴇ ʏᴏᴜ ᴄᴀɴ ғɪɴᴅ ᴏɴʟʏ ᴍɪɴᴇʀᴀʟs"
+      - " &e| &fᴡʜɪᴄʜ ᴄᴏsᴛs ᴍᴏʀᴇ ᴛʜᴀɴ ᴀɴʏᴛʜɪɴɢ!"
+      - ""
+      - "&eᴀᴜᴛʜᴏʀ:"
+      - " &e| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&eᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    shop: "ores"
+    slot: 22
+  EQUIP:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmZlOGRiYTZiOWE4ZTc3ZjA1YmQyNjJiYmU2MTAyZGY4NGNmN2YxMDZhYTQwY2QwOTc1MzQ2MjFmY2E1YTk5MSJ9fX0='
+      quantity: 1
+      name: "&bGear"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&bᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &b| &fʏᴏᴜ ᴄᴀɴ ʙᴜʏ ᴀ ғᴜʟʟ ɢᴇᴀʀ ʜᴇʀᴇ"
+      - " &b| &fʙᴜᴛ ʏᴏᴜ ɪғ ʏᴏᴜ ʜᴀᴠᴇ ʙɪɢ ʙᴜᴅɢᴇᴛ!"
+      - ""
+      - "&bᴀᴜᴛʜᴏʀ:"
+      - " &b| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&bᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    shop: "equipments"
+    slot: 32
+  farmings:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2VjZDVjYzQwMzU2ZGE3N2ZkMjU1NzI3NjNlMzkzNjE3Njc2NzEwZDNiNjEwZjY1ZDZmNTgwNjI0NmQ5Nzc3NyJ9fX0='
+      quantity: 1
+      name: "&aFarming & Food"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&aᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &a| &fʜᴇʀᴇ ʏᴏᴜ ᴄᴀɴ ғɪɴᴅ ғᴀʀᴍɪɴɢ sᴇᴇᴅs ᴀɴᴅ"
+      - " &a| &fғᴏᴏᴅ ғᴏʀ ʏᴏᴜʀ ᴇxᴘᴇʀɪᴇɴᴄᴇᴅ ғᴀʀᴍs!"
+      - ""
+      - "&aᴀᴜᴛʜᴏʀ:"
+      - " &a| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&aᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    shop: "farming"
+    slot: 24
+  mobdrops:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjQyZTQwODU4Yzk2MWM3OTliNWUzMjhkOWNhNmFjYjRmMDFmYWY4MmI1YTc1NmU3YmJjOWQ5MDM5N2E1ZjMyNiJ9fX0='
+      quantity: 1
+      name: "&5Mob Drops"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&5ᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &5| &fɪғ ʏᴏᴜ ɢᴏᴛ ᴛʀᴀsʜ ʟᴏᴏᴛ ғʀᴏᴍ ᴍᴏʙs ᴀɴᴅ"
+      - " &5| &fᴅᴏɴᴛ ɴᴇᴇᴅ ᴛʜᴇᴍ, sᴇʟʟ ɪᴛ ɪɴ ᴛʜɪs ᴄᴀᴛᴇɢᴏʀʏ!"
+      - ""
+      - "&5ᴀᴜᴛʜᴏʀ:"
+      - " &5| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&5ᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    shop: "drops"
+    slot: 23
+  decorations:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzk3MTE0Zjg0OTgxYmU5NGI1N2ZmMDIyN2ZhZDM2MDNmYzcxOTIwYTZlMzZjYmU1ZDM4ODZhYTk2NjI3YTMyZiJ9fX0='
+      quantity: 1
+      name: "&2Decorations"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&2ᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &2| &fʜᴇʀᴇ ʏᴏᴜ ᴄᴀɴ ғɪɴᴅ ʙᴇᴀᴜᴛɪғᴜʟ ᴅᴇᴄᴏʀᴀᴛɪᴏɴ ɪᴛᴇᴍs"
+      - " &2| &fᴛᴏ ᴍᴀᴋᴇ ᴍᴏʀᴇ ᴘʀᴇᴛᴛɪᴇʀ ʏᴏᴜʀ ɢᴀʀᴅᴇɴ!"
+      - ""
+      - "&2ᴀᴜᴛʜᴏʀ:"
+      - " &2| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&2ᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    slot: 30
+    shop: "decorations"
+  redstone:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE3NmMxYWU3MTMwN2U4NTQ3MDA2OTI3ZTk3MWU1MzBkYzBjMzQ4YmRhYjZkYjc0YWJlYWQ3MDFhNDBiMWIwIn19fQ=='
+      quantity: 1
+      name: "&4Mechanisms"
+      lore:
+      - "&8ᴄᴀᴛᴇɢᴏʀʏ"
+      - ""
+      - "&4ᴅᴇsᴄʀɪᴘᴛɪᴏɴ:"
+      - " &4| &fɪғ ʏᴏᴜ ʜᴀᴠᴇ ᴛᴏ ʙᴜɪʟᴅ ғᴀʀᴍs ᴡɪᴛʜ ᴜsɪɴɢ ʀᴇᴅsᴛᴏɴᴇ"
+      - " &4| &fʜᴇʀᴇ ɪs ᴇᴠᴇʀʏᴛʜɪɴɢ ғᴏʀ ʏᴏᴜʀ ʀᴇᴅsᴛᴏɴᴇᴅ ғᴀʀᴍs!"
+      - ""
+      - "&4ᴀᴜᴛʜᴏʀ:"
+      - " &4| &fᴀʀᴍᴀᴢɪ sᴛᴜᴅɪᴏs"
+      - ""
+      - "&4ᴄʟɪᴄᴋ ᴛᴏ ᴠɪᴇᴡ"
+    slot: 31
+    shop: "redstone"
+  balance:
+    type: special
+    special: balance
+    slot: 49
+specialElements:
+  balance:
+    item:
+      material: PLAYER_HEAD
+      skin: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTVmZDY3ZDU2ZmZjNTNmYjM2MGExNzg3OWQ5YjUzMzhkNzMzMmQ4ZjEyOTQ5MWE1ZTE3ZThkNmU4YWVhNmMzYSJ9fX0='
+      quantity: 1
+      name: "&eYour Budget"
+      lore:
+        - ""
+        - " &e| &fʙᴀʟᴀɴᴄᴇ: &a%balance%"
+        - ""

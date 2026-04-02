@@ -1,0 +1,174 @@
+PREFIX: '&e&lᴍᴀʀᴋᴇᴛᴘʟᴀᴄᴇ &8» &7'
+LANG:
+  CONSOLE: ᴄᴏɴꜱᴏʟᴇ
+MSG:
+  AND: ' & '
+  ERROR: Error occurred, please contact the server owner.
+  INGAMEONLY: This command can be used only in the game.
+  NOACCESS: You don't have a permission to do that!
+  NOTLOADED: Unfortunately there are no shop available just yet!
+  RELOADED: Configuration reloaded!
+  USAGE:
+    SUBCOMMAND: '&c| &fᴜꜱᴀɢᴇ: &e%usage%'
+  CMD:
+    SHOP:
+      ADDMODIFIER:
+        ITEM:
+          USAGE: /shop addmodifier item <player> <shop> <item> <value> [buy|sell]
+          ADDED: You set &c%player%&f's %type% price modifier for the %item% item
+            in %shop% shop to &c%modifier%&f.
+          ADDEDBY: Your %type% price modifier for the %item% item in %shop% shop was
+            set to &c%modifier%&f by &c%player%&f.
+        SHOP:
+          USAGE: /shop addmodifier shop <player> <shop> <value> [buy|sell]
+          ADDED: You set &c%player%&f's %type% price modifier for all items in %shop%
+            shop to &c%modifier%&f.
+          ADDEDBY: Your %type% price modifier for all items in %shop% shop was set
+            to &c%modifier%&f by &c%player%&f.
+        GLOBAL:
+          USAGE: /shop addmodifier global <player> <value> [buy|sell]
+          ADDED: You set &c%player%&f's %type% price modifier to &c%modifier%&f.
+          ADDEDBY: Your %type% price modifier was set to &c%modifier%&f by &c%player%&f.
+      CHECK:
+        ITEM: This item's type is &c%material%&f with damage &c%damage%&f.
+        NOITEM: You have to hold an item in your hand in order to check its type.
+      CHECKMODIFIERS:
+        VIEW:
+          VIEW: |-
+            &c%player%&f's modifiers:
+            Global modifiers:
+            %global%
+            Shop modifiers:
+            %shop%
+            Item modifiers:
+            %item%
+          ENTRY:
+            ITEM: 'Item: &c%item%&f, shop: &c%shop%&f, buy: &c%buy%&f, sell: &c%sell%&f'
+            SHOP: 'Shop: &c%shop%&f, buy: &c%buy%&f, sell: &c%sell%&f'
+            GLOBAL: 'Buy: &c%buy%&f, sell: &c%sell%&f'
+          VIEWPERMISSIONMODIFIERS: |-
+            &c%player%&f's permission modifiers:
+            Global modifiers:
+            %global%Shop modifiers:
+            %shop%
+            Item modifiers:
+            %item%
+      RESETMODIFIER:
+        ITEM:
+          USAGE: /shop resetmodifier item <player> <shop> <item> [buy|sell]
+          RESET: You reset &c%player%&f's %type% price modifier for the %item% item
+            in %shop% shop.
+          RESETBY: Your %type% price modifier for the %item% item in %shop% shop was
+            reset by &c%player%&f.
+        SHOP:
+          USAGE: /shop resetmodifier shop <player> <shop> [buy|sell]
+          RESET: You reset &c%player%&f's %type% price modifier for all items in %shop%
+            shop.
+          RESETBY: Your %type% price modifier for all items in %shop% shop was reset
+            by &c%player%&f.
+        GLOBAL:
+          USAGE: /shop resetmodifier global <player> [buy|sell]
+          RESET: You reset &c%player%&f's %type% price modifier.
+          RESETBY: Your %type% price modifier was reset by &c%player%&f.
+      WORTH:
+        NOITEM: You have to hold an item in your hand in order to check its worth.
+        NOTFOUND: This item is not listed within the shop.
+        FOUND: This item is %purchasable%&f and %sellable%&f.
+        FOUNDPURCHASEABLE: purchasable for &a%buyprice%&f from shop &a%buyShopId%
+        FOUNDSELLABLE: sellable for &a%sellprice%&f from shop &a%sellShopId%
+        FOUNDNOTPURCHASEABLE: not purchasable
+        FOUNDNOTSELLABLE: not sellable
+  MODIFIER:
+    INVALIDAMOUNT: Invalid modifier value specified. Valid values are for instance
+      0.50 which is 50%, 2.0 which is 200% etc.
+    INVALIDTYPE: Invalid modifier type specified. Valid values are buy, sell and both.
+    BUY: buy
+    SELL: sell
+    BOTH: buy & sell
+  INVALIDPLAYER: Invalid player name specified.
+  INVALIDSHOP: Shop with ID &f%shop%&7 not found.
+  INVALIDITEM: Item with ID &f%item%&7 not found in &f%shop%&7.
+  NOACCESSTOSHOP: You don't have access to &f%shop%&7 shop.
+  NODIRECTACCESSTOSHOP: You can't access the &f%shop%&7 shop.
+  MAINMENUDISABLED: You can't use this command. Please use &e/shop &6<id>&7 instead.
+  WORLDBLACKLISTED: You can't access &f%shop%&7 in this world.
+  WORLDBANNED: You can't access the shop in this world.
+  WORLDBANNEDTARGET: '&f%player% &7can''t access the shop in that world.'
+  GAMEMODEBANNED: You can't access the shop when in gamemode &f%gamemode%&7.
+  GAMEMODEBANNEDTARGET: '&f%player% &7can''t access the shop when in gamemode &f%gamemode%&7.'
+  ITEM:
+    FULLINVENTORY: You don't have enough free space in your inventory.
+    CANNOTAFFORD: You need &c%price%&7 to buy &8(&c%amount% &8❖&c %item%&8)&7.
+    CANNOTBUY: You can't buy this item.
+    CANNOTSELL: You can't sell this item.
+    BOUGHT: You bought &8(&a%amount% &8❖&a %item%&8)&7 for &c-%price%&7.
+    BOUGHTFREE: You received &8(&a%amount% &8❖&a %item%&8)&7 for &fFree&7.
+    NOTENOUGH: You don't have &8(&c%amount% &8❖&c %item%&8)&7 to sell.
+    SOLD: You sold &8(&a%amount% &8❖&a %item%&8)&7 for &a+%price%&7.
+    SOLDFREE: You gave away &8(&6%amount% &8❖&6 %item%&8)&7.
+    SOLDALL: You sold all &f%item%&8 (&a%amount% &8❖&a %item%&8)&7 for &a+%price%&7.
+    SOLDALLFREE: You gave away all &f%item%&8 (&6%amount% &8❖&6 %item%&8)&7.
+    NOACCESS: You don't have access to this item.
+  ENCHANT:
+    CANNOTAPPLY: Enchantment &f&n%enchantment%&7 cannot be applied to the item you're
+      holding.
+    ALREADYAPPLIED: This item already has &c&n%enchantment%&7 applied.
+    LEVELDIFF: You need an item with at least &8(&c%enchantment% ♯%level%&8)&7 applied.
+    CANNOTAFFORD: You need &c%price%&7 to buy &c&n%enchantment%&7.
+    MAX: This item already has the maximum amount of enchantments &8(&c♯%amount%&8)&7.
+    TOOMANY: You can't enchant more than &c%amount%&7 items at once.
+    BOUGHT: You bought &a&n%enchantment%&7 enchantment for &c-%price%&7.
+    BOUGHTFREE: You received &a&n%enchantment%&7.
+  PERMISSION:
+    PERMISSIONSDISABLED: Permissions are disabled, please contact server's owner.
+    ALREADYHAVE: You already have the &c&n%permission%&7 permission.
+    CANNOTAFFORD: You need &c%price%&7 to buy &c&n%permission%&7.
+    BOUGHT: You bought &c&n%permission%&7 permission for &c-%price%&7.
+    BOUGHTFREE: You received &a&n%permission%&7.
+  COMMAND:
+    BOUGHT: You bought &a&n%command%&7 for &c-%price%&7.
+    BOUGHTFREE: You received &a&n%command%&7.
+    CANNOTAFFORD: You need &c%price%&7 to buy &c&n%command%&7 command.
+  SELLHAND:
+    NOITEM: You have to hold an item in your hand in order to sell it.
+    INVALIDQUANTITY: Invalid quantity specified. Must be between 1 and %max%.
+    CANNOTSELL: You can't sell this item.
+    MULTIPLEQUANTITYONLY: You can't sell that quantity. Only multiples of %quantity%
+      are allowed for this item.
+  SELLHANDALL:
+    SOLD: You sold &8(&a%quantity% &8❖&a %item%&8)&7 for a total of &a+%price%&7.
+  SELLALL:
+    NOITEMS: You don't have any items you can sell.
+    SOLD: You sold &8(&a%quantity% items&8)&7 for a total of &a+%price%&7.
+    INVALIDSHOP: Invalid shop specified.
+    NOITEMSOTHER: '%player% doesn''t have any items they can sell.'
+    SOLDOTHER: '&a%player% &fsold &a%quantity% items&f for a total of &a%price%&f.'
+  NUMBERFORMAT:
+    SHORTSCALE:
+      THOUSAND: ' Thousand'
+      MILLION: ' Million'
+      BILLION: ' Billion'
+      TRILLION: ' Trillion'
+      QUADRILLION: ' Quadrillion'
+      QUINTILLION: ' Quintillion'
+      SEXTILLION: ' Sextillion'
+      SEPTILLION: ' Septillion'
+      OCTILLION: ' Octillion'
+      NONILLION: ' Nonillion'
+      DECILLION: ' Decillion'
+  INVALIDPAGE: Shop &c%shop%&f with page &c%page%&f not found.
+  MISSINGPLAYER: 'Player name not specified. Usage: %usage%'
+DIALOG:
+  AMOUNTSELECTION:
+    BUY:
+      NAME: '&8ʙᴜʏɪɴɢ: %item%'
+    SELL:
+      NAME: '&8ꜱᴇʟʟʟɪɴɢ: %item%'
+    BULKBUY:
+      NAME: '&8ʙᴜʏɪɴɢ ꜱᴛᴀᴄᴋ ᴏꜰ: %item%'
+    BULKSELL:
+      NAME: '&8ꜱᴇʟʟʟɪɴɢ ꜱᴛᴀᴄᴋ ᴏꜰ: %item%'
+SHOP:
+  PERMISSION:
+    ALREADYOWNED: '#FF0000(&lᴀʟʀᴇᴀᴅʏ ᴏᴡɴᴇᴅ#FF0000)'
+    NOTOWNED: ''

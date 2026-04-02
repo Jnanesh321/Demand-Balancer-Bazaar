@@ -1,0 +1,26 @@
+name: DemandBalancer
+version: 3.0.6
+main: com.mgu.demandbalancer.DemandBalancerPlugin
+api-version: '1.21'
+authors: [MGU]
+description: Adjusts ShopGUIPlus prices hourly using demand trends.
+softdepend: [ShopGUIPlus]
+commands:
+  demandbalancer:
+    description: DemandBalancer commands
+    usage: /demandbalancer <info|list|forceupdate|reload|debug>
+    permission: demandbalancer.mod
+permissions:
+  demandbalancer.use:
+    default: true
+    description: Use basic DemandBalancer commands (currently none without mod/admin)
+  demandbalancer.mod:
+    default: op
+    description: Access to info and list commands for DemandBalancer
+    children:
+      demandbalancer.use: true
+  demandbalancer.admin:
+    default: op
+    description: Access to administrative commands for DemandBalancer
+    children:
+      demandbalancer.mod: true

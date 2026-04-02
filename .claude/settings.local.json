@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn clean:*)",
+      "Bash(./mvnw clean:*)",
+      "Bash(..mvnwrappermvnw.cmd clean:*)",
+      "Bash(\"C:\\\\Program Files\\\\Apache\\\\Maven\\\\bin\\\\mvn\" clean compile)",
+      "Bash(\"C:\\\\Program Files\\\\Apache\\\\Maven\\\\bin\\\\mvn.cmd\" clean compile)",
+      "Bash(\"C:\\\\Program Files\\\\Apache\\\\Maven\\\\bin\\\\mvn.bat\" clean compile)",
+      "Bash(\"C:\\\\Program Files\\\\Apache\\\\Maven\\\\bin\\\\mvn\" -v)",
+      "Bash(choco list:*)",
+      "Bash(\"C:\\\\jnannn\\\\MGU\\\\plugin-dev\\\\mvnw\" clean:*)"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+# DemandBalancer configuration
+#
+# This plugin reads *successful* ShopGUIPlus transactions, stores them,
+# then every hour applies demand-based price multipliers to ShopGUIPlus items.
+#
+# Base prices come from your ShopGUIPlus shop .yml definitions (buyPrice).
+# Final buyPrice = basePrice * multiplier
+# Final sellPrice = finalBuyPrice * sell-price-factor
+
+interval-minutes: 60
+history-hours: 24
+
+# How aggressively multipliers move based on demand trend.
+sensitivity: 1.6
+
+# Per-hour cap for multiplier changes (in percent).
+max-change-percent: 12.0
+
+# Multiplier clamp.
+min-multiplier: 0.50
+max-multiplier: 3.00
+
+# Sell price factor relative to computed buy price.
+sell-price-factor: 0.80
+
+# Logging
+debug: false
